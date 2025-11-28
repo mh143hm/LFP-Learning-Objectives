@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LFP Program Learning Objectives and Behaviours</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --plo-border: #e00034;
+      --topic-bg: #f7f8fc;
+      --topic-border: #d4d8ec;
+      --behaviour-bg: #f1f7ff;
+      --behaviour-border: #c2d8ff;
+      --lo-bg: #fff5f8;
+      --text-main: #222;
+      --text-muted: #666;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 1.5rem;
+      background: #f3f4f6;
+      color: var(--text-main);
+    }
+    .page-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .subheading {
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .accordion, .topic-accordion, .behaviour-accordion {
+      border-radius: 12px;
+    }
+    .accordion-item {
+      margin-bottom: 0.9rem;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      border: 1px solid #e2e2e2;
+      border-left: 5px solid var(--plo-border);
+    }
+    .topic-item {
+      margin: 0.4rem 0 0.6rem 0.5rem;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--topic-bg);
+      border: 1px solid var(--topic-border);
+    }
+    .behaviour-item {
+      margin-top: 0.6rem;
+      border-radius: 8px;
+      overflow: hidden;
+      background: transparent;
+      border: none;
+    }
+    .accordion-button, .topic-button, .behaviour-button {
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 0.98rem;
+    }
+    .accordion-button {
+      background: linear-gradient(90deg, #ffffff, #fff5f7);
+    }
+    .topic-button {
+      background: linear-gradient(90deg, var(--topic-bg), #ffffff);
+      font-size: 0.94rem;
+    }
+    .behaviour-button {
+      background: #ffffff;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #eceffd;
+    }
+    .accordion-button:hover {
+      background: linear-gradient(90deg, #fff5f7, #ffe9ee);
+    }
+    .topic-button:hover {
+      background: linear-gradient(90deg, #eef1ff, #ffffff);
+    }
+    .behaviour-button:hover {
+      background: #f5f5ff;
+    }
+    .accordion-button .label-main {
+      font-weight: 650;
+    }
+    .accordion-button .label-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .accordion-icon, .topic-icon, .behaviour-icon {
+      font-size: 1.1rem;
+      margin-left: 0.75rem;
+      color: var(--text-muted);
+    }
+    .accordion-panel, .topic-panel, .behaviour-panel {
+      display: none;
+      border-top: 1px solid #eee;
+      background: #fcfcfc;
+    }
+    .accordion-panel.open,
+    .topic-panel.open,
+    .behaviour-panel.open {
+      display: block;
+    }
+    .accordion-panel-inner {
+      padding: 0.9rem 1.1rem 1.1rem 1.1rem;
+      font-size: 0.9rem;
+      color: #333;
+    }
+    .topic-panel-inner {
+      padding: 0.7rem 1rem 0.9rem 1rem;
+      font-size: 0.9rem;
+    }
+    .behaviour-panel-inner {
+      padding: 0.6rem 0.9rem 0.8rem 0.9rem;
+      font-size: 0.88rem;
+      background: var(--behaviour-bg);
+      border-radius: 8px;
+      border: 1px solid var(--behaviour-border);
+    }
+    .plo-description {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+    }
+    .topic-header {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.12rem 0.6rem;
+      border-radius: 999px;
+      background: #ffeef2;
+      font-size: 0.75rem;
+      color: #9b1231;
+      margin-left: 0.4rem;
+    }
+    .meta-label {
+      font-weight: 700;
+      font-size: 0.83rem;
+      margin-bottom: 0.25rem;
+      color: #444;
+    }
+    .lo-card {
+      background: var(--lo-bg);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #f5c8d7;
+      margin-bottom: 0.5rem;
+    }
+    .lo-text, .behaviour-text {
+      margin: 0;
+      line-height: 1.5;
+    }
+    .nested-heading {
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-top: 0.4rem;
+      margin-bottom: 0.3rem;
+      color: #a01b35;
+    }
+    .empty-note {
+      font-size: 0.85rem;
+      color: #999;
+      font-style: italic;
+    }
+    .summary-section {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #ddd;
+    }
+    .summary-section h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.25rem;
+    }
+    .summary-section p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0;
+      margin-bottom: 1.2rem;
+    }
+    .summary-plo-heading {
+      font-size: 1.05rem;
+      font-weight: 650;
+      margin-top: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
+    .summary-topic-card {
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #e1e1ea;
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 0.6rem;
+    }
+    .summary-topic-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .summary-mode {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: 0.5rem;
+    }
+    .summary-meta-label {
+      font-weight: 600;
+      font-size: 0.82rem;
+      margin-top: 0.45rem;
+      margin-bottom: 0.1rem;
+    }
+    .summary-text {
+      font-size: 0.88rem;
+      margin: 0;
+    }
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem;
+      }
+      .accordion-button, .topic-button, .behaviour-button {
+        font-size: 0.9rem;
+      }
+      .topic-item {
+        margin-left: 0.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <h1>LFP Program Learning Objectives and Behaviours</h1>
+    <p class="subheading">
+      Click on a Program Learning Outcome to expand. Within each outcome you can expand individual online self-directed topics, and then expand to view the linked behaviours.
+    </p>
+
+    <div class="accordion">
+      <div class="accordion-item">
+        <button class="accordion-button" type="button">
+          <div>
+            <div class="label-main">Lead Self with Awareness & Wellbeing</div>
+            <div class="label-sub">PLO1</div>
+          </div>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-panel-inner">
+            <p class="plo-description">Learners recognise their personal strengths, values, and behavioural patterns and use reflective practice and self-regulation strategies to maintain personal wellbeing, resilience, and effectiveness as leaders.</p>
+            <div class="nested-heading">Linked online self-directed topics</div>
+            <div class="topic-accordion">
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Developing Self Awareness and Self Regulation Skills (Goleman, Salovey & Meyers)</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Strengthen emotional self-awareness and self-regulation to respond constructively under pressure and role-model calm, considered leadership.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Recognises physical and emotional cues that signal stress or escalation.</p>
+                            <p class="behaviour-text">• Uses at least two practical self-regulation strategies (e.g. pause, breathing, reframing).</p>
+                            <p class="behaviour-text">• Chooses responses that align with YMCA values rather than momentary emotion.</p>
+                            <p class="behaviour-text">• Reflects on triggers after difficult interactions and plans alternative responses.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Discover Your Values, Strengths and Interests (Holland)</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Develop deep self-awareness by understanding individual strengths, values, interests and behavioural patterns that influence self-leadership and decision-making.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Identifies and can describe their top strengths, core values and vocational interests.</p>
+                            <p class="behaviour-text">• Uses this insight to explain preferred work styles and leadership preferences.</p>
+                            <p class="behaviour-text">• Chooses development activities and roles that align with their strengths and values.</p>
+                            <p class="behaviour-text">• Regularly revisits strengths and values to guide career and learning decisions.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Reflective Practice (microlearning) (Driscoll, Gibbs)</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Apply structured reflective-practice models to learn from experience and continuously improve personal leadership effectiveness.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Uses a simple reflective model (e.g. Driscoll or Gibbs) after key events or challenges.</p>
+                            <p class="behaviour-text">• Identifies what worked, what did not, and concrete changes for next time.</p>
+                            <p class="behaviour-text">• Seeks feedback to enrich reflection and challenge personal assumptions.</p>
+                            <p class="behaviour-text">• Documents reflections and refers back to them when planning future actions.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-button" type="button">
+          <div>
+            <div class="label-main">Lead Others with Emotional & Social Intelligence</div>
+            <div class="label-sub">PLO2</div>
+          </div>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-panel-inner">
+            <p class="plo-description">Learners apply emotional and social intelligence to build trust and psychological safety, adapt their leadership style to context, and manage feedback and conflict in ways that strengthen relationships and team performance.</p>
+            <div class="nested-heading">Linked online self-directed topics</div>
+            <div class="topic-accordion">
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Advanced Customer Service Skills</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Apply advanced communication and problem-solving skills to deliver consistently positive, person-centred service experiences aligned with YMCA values.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Uses active listening and empathy to understand customer needs and emotions.</p>
+                            <p class="behaviour-text">• De-escalates difficult interactions while maintaining personal and team safety.</p>
+                            <p class="behaviour-text">• Takes ownership to resolve issues or find appropriate solutions for the customer.</p>
+                            <p class="behaviour-text">• Captures and shares service insights or feedback to improve programs and processes.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Giving Effective Feedback</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Deliver balanced, timely feedback that reinforces strengths, addresses issues early and supports growth.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Uses clear structures (e.g. SBI, DESC) to frame feedback conversations.</p>
+                            <p class="behaviour-text">• Balances recognition of strengths with specific improvement areas.</p>
+                            <p class="behaviour-text">• Checks understanding and co-creates next steps or support with the team member.</p>
+                            <p class="behaviour-text">• Regularly invites upward and peer feedback on their own leadership.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Introduction to Team Management</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Understand foundational team-management principles and apply them to set expectations, organise work and support day-to-day performance.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Clarifies roles, responsibilities and expectations with team members.</p>
+                            <p class="behaviour-text">• Plans and monitors daily/weekly work using appropriate YMCA tools and systems.</p>
+                            <p class="behaviour-text">• Holds short, structured check-ins or huddles to keep the team aligned.</p>
+                            <p class="behaviour-text">• Identifies early warning signs of workload or performance issues and responds promptly.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Leading the Y Way (Adaptive, Situational, Servant, Coaching)</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Use “Leading the Y Way” frameworks to flex leadership style (adaptive, situational, servant and coaching) to different people and contexts.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Selects a leadership style intentionally based on task, person and context.</p>
+                            <p class="behaviour-text">• Shifts between directing, supporting, coaching and empowering as needs change.</p>
+                            <p class="behaviour-text">• Involves team members in decisions where appropriate to build ownership.</p>
+                            <p class="behaviour-text">• Uses coaching conversations to build others’ capability, not just give answers.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Leading with Empathy and Social Intelligence</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Use empathy and social-intelligence skills to understand others’ perspectives, build psychological safety and strengthen relationships.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Asks open, curious questions before giving advice or solutions.</p>
+                            <p class="behaviour-text">• Demonstrates understanding of others’ perspectives, even when they differ.</p>
+                            <p class="behaviour-text">• Notices group dynamics and adapts communication to include quieter voices.</p>
+                            <p class="behaviour-text">• Responds to signs of distress or exclusion with appropriate check-ins and support.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Motivating Your Team</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Use intrinsic and extrinsic motivators to build engagement, ownership and high performance within the team.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Holds regular 1:1 conversations about goals, strengths and motivators.</p>
+                            <p class="behaviour-text">• Aligns tasks and responsibilities with team members’ strengths where possible.</p>
+                            <p class="behaviour-text">• Celebrates achievements and progress in ways that are meaningful to individuals.</p>
+                            <p class="behaviour-text">• Involves team members in problem-solving and decision-making to build ownership.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Resolving Conflict in Your Team</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Confidently address interpersonal conflict and disagreements in a fair, timely and psychologically safe way.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Identifies early signs of conflict and takes steps to understand underlying issues.</p>
+                            <p class="behaviour-text">• Facilitates structured conversations that allow all parties to be heard.</p>
+                            <p class="behaviour-text">• Uses impartial, evidence-based language and focuses on behaviours, not personalities.</p>
+                            <p class="behaviour-text">• Follows up after resolution to ensure agreements are implemented and relationships repaired.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-button" type="button">
+          <div>
+            <div class="label-main">Lead with a Positive & Culturally Aware Mindset</div>
+            <div class="label-sub">PLO3</div>
+          </div>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-panel-inner">
+            <p class="plo-description">Learners model a constructive, solution-focused mindset and demonstrate cultural awareness in their day-to-day leadership by recognising bias, valuing diverse perspectives, and creating an inclusive, psychologically safe environment that meets YMCA’s people, WHS and psychosocial obligations.</p>
+            <div class="nested-heading">Linked online self-directed topics</div>
+            <div class="topic-accordion">
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Cultural Awareness (Hofstede, Lewis) Microlearning</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Increase cultural awareness and adaptability in leadership by understanding how cultural dimensions influence communication, expectations and behaviour.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Demonstrates curiosity and respect for different cultural norms and practices.</p>
+                            <p class="behaviour-text">• Adjusts communication style (e.g. directness, formality) to suit diverse audiences.</p>
+                            <p class="behaviour-text">• Challenges stereotypes and biased comments in a respectful, values-aligned way.</p>
+                            <p class="behaviour-text">• Seeks input from culturally diverse team members when designing services or decisions.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Managing Employees - FairWork</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Apply Fair Work obligations and YMCA people practices to manage employees fairly, legally and consistently.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Locates and uses relevant Fair Work and YMCA policy information when making decisions.</p>
+                            <p class="behaviour-text">• Documents performance, conduct and roster decisions accurately and objectively.</p>
+                            <p class="behaviour-text">• Seeks advice from P&C early for complex or high-risk matters.</p>
+                            <p class="behaviour-text">• Communicates decisions transparently, explaining rationale and rights of review.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Managing Performance - FairWork</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Manage underperformance and misconduct fairly and lawfully, balancing support, accountability and wellbeing.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Identifies performance issues early using clear evidence and standards.</p>
+                            <p class="behaviour-text">• Holds respectful, structured performance conversations that clarify expectations.</p>
+                            <p class="behaviour-text">• Puts in place reasonable support or improvement plans where required.</p>
+                            <p class="behaviour-text">• Escalates and documents serious or ongoing issues in line with Fair Work and YMCA processes.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Positive Mindset Development (Microlearning) (Seligman)</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Apply evidence-based positive-psychology strategies to build optimism, resilience and constructive thinking in leadership.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Uses at least one positivity or gratitude technique regularly (e.g. “three good things”).</p>
+                            <p class="behaviour-text">• Reframes negative self-talk and helps team members reframe challenges.</p>
+                            <p class="behaviour-text">• Focuses discussions on opportunities and solutions while acknowledging risks.</p>
+                            <p class="behaviour-text">• Models realistic optimism during periods of change or pressure.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Pscyho Social Hazards Content</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Recognise psychosocial hazards and implement practical controls to protect mental health and psychological safety at work.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Identifies common psychosocial hazards in their area (e.g. workload, conflict, bullying).</p>
+                            <p class="behaviour-text">• Consults with staff about stressors and improvement ideas.</p>
+                            <p class="behaviour-text">• Takes timely action to reduce or escalate hazards and documents steps taken.</p>
+                            <p class="behaviour-text">• Normalises conversations about wellbeing and encourages help-seeking.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-button" type="button">
+          <div>
+            <div class="label-main">Communicate & Manage Workflows Effectively</div>
+            <div class="label-sub">PLO4</div>
+          </div>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-panel-inner">
+            <p class="plo-description">Learners use clear, audience-appropriate communication, time management, delegation, prioritisation, and workforce tools (such as rostering and time-and-attendance systems) to coordinate work, deliver reliable services, and support high performance.</p>
+            <div class="nested-heading">Linked online self-directed topics</div>
+            <div class="topic-accordion">
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">How to Piroritise Tasks and Avoid Procrastination</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Use prioritisation and anti-procrastination strategies to focus on high-value work and follow through on commitments.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Applies a simple prioritisation tool (e.g. Eisenhower matrix) to their workload.</p>
+                            <p class="behaviour-text">• Breaks large or daunting tasks into smaller, manageable steps.</p>
+                            <p class="behaviour-text">• Uses prompts, scheduling or accountability strategies to get started on hard tasks.</p>
+                            <p class="behaviour-text">• Reviews and adjusts priorities regularly in response to changing demands.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Presentation Skills Development</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Plan and deliver engaging, audience-appropriate presentations to inform, influence and inspire others.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Structures presentations with clear purpose, key messages and call-to-action.</p>
+                            <p class="behaviour-text">• Uses voice, body language and visuals to hold audience attention.</p>
+                            <p class="behaviour-text">• Adapts content and examples to suit different audiences and cultural contexts.</p>
+                            <p class="behaviour-text">• Seeks feedback on presentation effectiveness and applies it next time.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">TANDA training (Q3)</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Use TANDA effectively to plan, roster and track time and attendance in line with industrial instruments and budget.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Creates compliant rosters that meet staffing, budget and award requirements.</p>
+                            <p class="behaviour-text">• Accurately approves timesheets and responds quickly to discrepancies.</p>
+                            <p class="behaviour-text">• Monitors roster and wage reports and takes action on variances.</p>
+                            <p class="behaviour-text">• Supports staff to use TANDA correctly and answers basic questions.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">The Secrets of Skilled Delegation</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Delegate work in a way that builds capability, maintains accountability and manages risk.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Identifies tasks that can and should be delegated based on skills and development needs.</p>
+                            <p class="behaviour-text">• Clearly explains desired outcomes, boundaries and decision rights.</p>
+                            <p class="behaviour-text">• Checks for understanding and agrees on check-in points and support.</p>
+                            <p class="behaviour-text">• Reviews results constructively and recognises effort and learning.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Time Management Essentials</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Apply practical time- and priority-management techniques to balance operational demands, people leadership and wellbeing.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Uses a simple system to plan daily/weekly priorities and block key tasks.</p>
+                            <p class="behaviour-text">• Distinguishes between urgent and important work and negotiates priorities where needed.</p>
+                            <p class="behaviour-text">• Minimises time-wasting activities and interruptions where possible.</p>
+                            <p class="behaviour-text">• Protects time for leadership tasks such as coaching, reflection and planning.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Workplace Communication Basics</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Communicate clearly and professionally in writing and in person, tailored to audience and purpose.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Uses clear, respectful language and checks understanding.</p>
+                            <p class="behaviour-text">• Chooses appropriate channels (email, Teams, phone, face-to-face) for different messages.</p>
+                            <p class="behaviour-text">• Structures written communication logically with key points upfront.</p>
+                            <p class="behaviour-text">• Adjusts tone and content for different audiences (e.g. staff, parents, partners).</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-button" type="button">
+          <div>
+            <div class="label-main">Foster a Growth Mindset & Continuous Improvement</div>
+            <div class="label-sub">PLO5</div>
+          </div>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-panel-inner">
+            <p class="plo-description">Learners demonstrate a growth mindset by seeking feedback, setting development goals, using reflective practice and data to learn from experience, and driving ongoing improvement in their own leadership and their team’s performance.</p>
+            <div class="nested-heading">Linked online self-directed topics</div>
+            <div class="topic-accordion">
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Developing Growth Mindset</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Adopt a growth-mindset approach by viewing challenges, feedback and setbacks as opportunities for learning and improvement.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Reframes mistakes or setbacks as learning opportunities in team discussions.</p>
+                            <p class="behaviour-text">• Seeks specific feedback on performance and acts on it.</p>
+                            <p class="behaviour-text">• Sets and reviews stretch goals for their own leadership development.</p>
+                            <p class="behaviour-text">• Encourages team members to experiment, learn and share lessons without blame.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="topic-item">
+                <button class="topic-button" type="button">
+                  <span class="topic-header">Guide for New Managers</span>
+                  <span class="pill">Online Self Directed</span>
+                  <span class="topic-icon">+</span>
+                </button>
+                <div class="topic-panel">
+                  <div class="topic-panel-inner">
+                    <div class="lo-card">
+                      <div class="meta-label">Topic learning outcome</div>
+                      <p class="lo-text">Clarify core responsibilities, expectations and supports for new YMCA managers, including people leadership, compliance and culture.</p>
+                    </div>
+                    <div class="behaviour-accordion">
+                      <div class="behaviour-item">
+                        <button class="behaviour-button" type="button">
+                          <span>Show linked behaviours</span>
+                          <span class="behaviour-icon">+</span>
+                        </button>
+                        <div class="behaviour-panel">
+                          <div class="behaviour-panel-inner">
+                            <div class="meta-label">Behaviours</div>
+                            <p class="behaviour-text">• Describes the key accountabilities of a YMCA people leader.</p>
+                            <p class="behaviour-text">• Locates key policies, support resources and P&C contacts relevant to their role.</p>
+                            <p class="behaviour-text">• Establishes regular check-ins with team members and their own leader.</p>
+                            <p class="behaviour-text">• Seeks guidance early on complex performance, safety or cultural issues.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-section">
+      <h2>Online self-directed topics – learning objectives & behaviours</h2>
+      <p>This reference section lists each online self-directed topic with its learning objective and behaviours text, grouped by Program Learning Outcome.</p>
+      <div class="summary-plo-block">
+        <div class="summary-plo-heading">PLO1 · Lead Self with Awareness & Wellbeing</div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Developing Self Awareness and Self Regulation Skills (Goleman, Salovey & Meyers)<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Strengthen emotional self-awareness and self-regulation to respond constructively under pressure and role-model calm, considered leadership.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Recognises physical and emotional cues that signal stress or escalation.</p>
+          <p class="summary-text">• Uses at least two practical self-regulation strategies (e.g. pause, breathing, reframing).</p>
+          <p class="summary-text">• Chooses responses that align with YMCA values rather than momentary emotion.</p>
+          <p class="summary-text">• Reflects on triggers after difficult interactions and plans alternative responses.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Discover Your Values, Strengths and Interests (Holland)<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Develop deep self-awareness by understanding individual strengths, values, interests and behavioural patterns that influence self-leadership and decision-making.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Identifies and can describe their top strengths, core values and vocational interests.</p>
+          <p class="summary-text">• Uses this insight to explain preferred work styles and leadership preferences.</p>
+          <p class="summary-text">• Chooses development activities and roles that align with their strengths and values.</p>
+          <p class="summary-text">• Regularly revisits strengths and values to guide career and learning decisions.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Reflective Practice (microlearning) (Driscoll, Gibbs)<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Apply structured reflective-practice models to learn from experience and continuously improve personal leadership effectiveness.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Uses a simple reflective model (e.g. Driscoll or Gibbs) after key events or challenges.</p>
+          <p class="summary-text">• Identifies what worked, what did not, and concrete changes for next time.</p>
+          <p class="summary-text">• Seeks feedback to enrich reflection and challenge personal assumptions.</p>
+          <p class="summary-text">• Documents reflections and refers back to them when planning future actions.</p>
+        </div>
+      </div>
+      <div class="summary-plo-block">
+        <div class="summary-plo-heading">PLO2 · Lead Others with Emotional & Social Intelligence</div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Advanced Customer Service Skills<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Apply advanced communication and problem-solving skills to deliver consistently positive, person-centred service experiences aligned with YMCA values.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Uses active listening and empathy to understand customer needs and emotions.</p>
+          <p class="summary-text">• De-escalates difficult interactions while maintaining personal and team safety.</p>
+          <p class="summary-text">• Takes ownership to resolve issues or find appropriate solutions for the customer.</p>
+          <p class="summary-text">• Captures and shares service insights or feedback to improve programs and processes.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Giving Effective Feedback<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Deliver balanced, timely feedback that reinforces strengths, addresses issues early and supports growth.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Uses clear structures (e.g. SBI, DESC) to frame feedback conversations.</p>
+          <p class="summary-text">• Balances recognition of strengths with specific improvement areas.</p>
+          <p class="summary-text">• Checks understanding and co-creates next steps or support with the team member.</p>
+          <p class="summary-text">• Regularly invites upward and peer feedback on their own leadership.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Introduction to Team Management<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Understand foundational team-management principles and apply them to set expectations, organise work and support day-to-day performance.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Clarifies roles, responsibilities and expectations with team members.</p>
+          <p class="summary-text">• Plans and monitors daily/weekly work using appropriate YMCA tools and systems.</p>
+          <p class="summary-text">• Holds short, structured check-ins or huddles to keep the team aligned.</p>
+          <p class="summary-text">• Identifies early warning signs of workload or performance issues and responds promptly.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Leading the Y Way (Adaptive, Situational, Servant, Coaching)<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Use “Leading the Y Way” frameworks to flex leadership style (adaptive, situational, servant and coaching) to different people and contexts.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Selects a leadership style intentionally based on task, person and context.</p>
+          <p class="summary-text">• Shifts between directing, supporting, coaching and empowering as needs change.</p>
+          <p class="summary-text">• Involves team members in decisions where appropriate to build ownership.</p>
+          <p class="summary-text">• Uses coaching conversations to build others’ capability, not just give answers.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Leading with Empathy and Social Intelligence<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Use empathy and social-intelligence skills to understand others’ perspectives, build psychological safety and strengthen relationships.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Asks open, curious questions before giving advice or solutions.</p>
+          <p class="summary-text">• Demonstrates understanding of others’ perspectives, even when they differ.</p>
+          <p class="summary-text">• Notices group dynamics and adapts communication to include quieter voices.</p>
+          <p class="summary-text">• Responds to signs of distress or exclusion with appropriate check-ins and support.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Motivating Your Team<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Use intrinsic and extrinsic motivators to build engagement, ownership and high performance within the team.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Holds regular 1:1 conversations about goals, strengths and motivators.</p>
+          <p class="summary-text">• Aligns tasks and responsibilities with team members’ strengths where possible.</p>
+          <p class="summary-text">• Celebrates achievements and progress in ways that are meaningful to individuals.</p>
+          <p class="summary-text">• Involves team members in problem-solving and decision-making to build ownership.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Resolving Conflict in Your Team<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Confidently address interpersonal conflict and disagreements in a fair, timely and psychologically safe way.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Identifies early signs of conflict and takes steps to understand underlying issues.</p>
+          <p class="summary-text">• Facilitates structured conversations that allow all parties to be heard.</p>
+          <p class="summary-text">• Uses impartial, evidence-based language and focuses on behaviours, not personalities.</p>
+          <p class="summary-text">• Follows up after resolution to ensure agreements are implemented and relationships repaired.</p>
+        </div>
+      </div>
+      <div class="summary-plo-block">
+        <div class="summary-plo-heading">PLO3 · Lead with a Positive & Culturally Aware Mindset</div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Cultural Awareness (Hofstede, Lewis) Microlearning<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Increase cultural awareness and adaptability in leadership by understanding how cultural dimensions influence communication, expectations and behaviour.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Demonstrates curiosity and respect for different cultural norms and practices.</p>
+          <p class="summary-text">• Adjusts communication style (e.g. directness, formality) to suit diverse audiences.</p>
+          <p class="summary-text">• Challenges stereotypes and biased comments in a respectful, values-aligned way.</p>
+          <p class="summary-text">• Seeks input from culturally diverse team members when designing services or decisions.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Managing Employees - FairWork<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Apply Fair Work obligations and YMCA people practices to manage employees fairly, legally and consistently.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Locates and uses relevant Fair Work and YMCA policy information when making decisions.</p>
+          <p class="summary-text">• Documents performance, conduct and roster decisions accurately and objectively.</p>
+          <p class="summary-text">• Seeks advice from P&C early for complex or high-risk matters.</p>
+          <p class="summary-text">• Communicates decisions transparently, explaining rationale and rights of review.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Managing Performance - FairWork<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Manage underperformance and misconduct fairly and lawfully, balancing support, accountability and wellbeing.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Identifies performance issues early using clear evidence and standards.</p>
+          <p class="summary-text">• Holds respectful, structured performance conversations that clarify expectations.</p>
+          <p class="summary-text">• Puts in place reasonable support or improvement plans where required.</p>
+          <p class="summary-text">• Escalates and documents serious or ongoing issues in line with Fair Work and YMCA processes.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Positive Mindset Development (Microlearning) (Seligman)<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Apply evidence-based positive-psychology strategies to build optimism, resilience and constructive thinking in leadership.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Uses at least one positivity or gratitude technique regularly (e.g. “three good things”).</p>
+          <p class="summary-text">• Reframes negative self-talk and helps team members reframe challenges.</p>
+          <p class="summary-text">• Focuses discussions on opportunities and solutions while acknowledging risks.</p>
+          <p class="summary-text">• Models realistic optimism during periods of change or pressure.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Pscyho Social Hazards Content<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Recognise psychosocial hazards and implement practical controls to protect mental health and psychological safety at work.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Identifies common psychosocial hazards in their area (e.g. workload, conflict, bullying).</p>
+          <p class="summary-text">• Consults with staff about stressors and improvement ideas.</p>
+          <p class="summary-text">• Takes timely action to reduce or escalate hazards and documents steps taken.</p>
+          <p class="summary-text">• Normalises conversations about wellbeing and encourages help-seeking.</p>
+        </div>
+      </div>
+      <div class="summary-plo-block">
+        <div class="summary-plo-heading">PLO4 · Communicate & Manage Workflows Effectively</div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">How to Piroritise Tasks and Avoid Procrastination<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Use prioritisation and anti-procrastination strategies to focus on high-value work and follow through on commitments.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Applies a simple prioritisation tool (e.g. Eisenhower matrix) to their workload.</p>
+          <p class="summary-text">• Breaks large or daunting tasks into smaller, manageable steps.</p>
+          <p class="summary-text">• Uses prompts, scheduling or accountability strategies to get started on hard tasks.</p>
+          <p class="summary-text">• Reviews and adjusts priorities regularly in response to changing demands.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Presentation Skills Development<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Plan and deliver engaging, audience-appropriate presentations to inform, influence and inspire others.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Structures presentations with clear purpose, key messages and call-to-action.</p>
+          <p class="summary-text">• Uses voice, body language and visuals to hold audience attention.</p>
+          <p class="summary-text">• Adapts content and examples to suit different audiences and cultural contexts.</p>
+          <p class="summary-text">• Seeks feedback on presentation effectiveness and applies it next time.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">TANDA training (Q3)<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Use TANDA effectively to plan, roster and track time and attendance in line with industrial instruments and budget.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Creates compliant rosters that meet staffing, budget and award requirements.</p>
+          <p class="summary-text">• Accurately approves timesheets and responds quickly to discrepancies.</p>
+          <p class="summary-text">• Monitors roster and wage reports and takes action on variances.</p>
+          <p class="summary-text">• Supports staff to use TANDA correctly and answers basic questions.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">The Secrets of Skilled Delegation<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Delegate work in a way that builds capability, maintains accountability and manages risk.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Identifies tasks that can and should be delegated based on skills and development needs.</p>
+          <p class="summary-text">• Clearly explains desired outcomes, boundaries and decision rights.</p>
+          <p class="summary-text">• Checks for understanding and agrees on check-in points and support.</p>
+          <p class="summary-text">• Reviews results constructively and recognises effort and learning.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Time Management Essentials<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Apply practical time- and priority-management techniques to balance operational demands, people leadership and wellbeing.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Uses a simple system to plan daily/weekly priorities and block key tasks.</p>
+          <p class="summary-text">• Distinguishes between urgent and important work and negotiates priorities where needed.</p>
+          <p class="summary-text">• Minimises time-wasting activities and interruptions where possible.</p>
+          <p class="summary-text">• Protects time for leadership tasks such as coaching, reflection and planning.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Workplace Communication Basics<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Communicate clearly and professionally in writing and in person, tailored to audience and purpose.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Uses clear, respectful language and checks understanding.</p>
+          <p class="summary-text">• Chooses appropriate channels (email, Teams, phone, face-to-face) for different messages.</p>
+          <p class="summary-text">• Structures written communication logically with key points upfront.</p>
+          <p class="summary-text">• Adjusts tone and content for different audiences (e.g. staff, parents, partners).</p>
+        </div>
+      </div>
+      <div class="summary-plo-block">
+        <div class="summary-plo-heading">PLO5 · Foster a Growth Mindset & Continuous Improvement</div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Developing Growth Mindset<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Adopt a growth-mindset approach by viewing challenges, feedback and setbacks as opportunities for learning and improvement.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Reframes mistakes or setbacks as learning opportunities in team discussions.</p>
+          <p class="summary-text">• Seeks specific feedback on performance and acts on it.</p>
+          <p class="summary-text">• Sets and reviews stretch goals for their own leadership development.</p>
+          <p class="summary-text">• Encourages team members to experiment, learn and share lessons without blame.</p>
+        </div>
+        <div class="summary-topic-card">
+          <div class="summary-topic-title">Guide for New Managers<span class="summary-mode">Online Self Directed</span></div>
+          <div class="summary-meta-label">Topic learning objective</div>
+          <p class="summary-text">Clarify core responsibilities, expectations and supports for new YMCA managers, including people leadership, compliance and culture.</p>
+          <div class="summary-meta-label">Behaviours</div>
+          <p class="summary-text">• Describes the key accountabilities of a YMCA people leader.</p>
+          <p class="summary-text">• Locates key policies, support resources and P&C contacts relevant to their role.</p>
+          <p class="summary-text">• Establishes regular check-ins with team members and their own leader.</p>
+          <p class="summary-text">• Seeks guidance early on complex performance, safety or cultural issues.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function setupAccordion(buttonSelector, iconSelector) {
+      var buttons = document.querySelectorAll(buttonSelector);
+      buttons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var panel = this.nextElementSibling;
+          var icon = this.querySelector(iconSelector);
+          if (!panel) return;
+
+          var isOpen = panel.classList.contains('open');
+
+          if (isOpen) {
+            panel.classList.remove('open');
+            if (icon) icon.textContent = '+';
+          } else {
+            panel.classList.add('open');
+            if (icon) icon.textContent = '−';
+          }
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      setupAccordion('.accordion-button', '.accordion-icon');
+      setupAccordion('.topic-button', '.topic-icon');
+      setupAccordion('.behaviour-button', '.behaviour-icon');
+    });
+  </script>
+</body>
+</html>
